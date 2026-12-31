@@ -111,7 +111,13 @@ details[open] summary i{color:#fff;background:linear-gradient(currentColor,curre
 details p{padding:20px 16px 24px;font-size:15px;line-height:1.75;color:var(--mut)}
 
 /* closing */
-.closing{min-height:1560px;margin-top:0}
+.ask{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;width:min(720px,100%);margin-bottom:20px;padding:24px;border-radius:var(--r);background:#fff;color:var(--ink);text-align:left}
+.ask label{font-size:14px;font-weight:600}
+.ask input{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border:1px solid #858ca3;border-radius:12px;font:inherit;font-size:16px;font-weight:400;color:inherit;background:#fff}
+.ask button{grid-column:1/-1;height:58px;border-radius:99px;background:var(--orange);color:#000;font-weight:600}
+.ask p{grid-column:1/-1;font-size:14px;color:var(--mut);text-align:center}
+.base a{text-decoration:underline;text-underline-offset:3px}
+.closing{background:linear-gradient(var(--navy) 0,#001c6b 260px,var(--blue) 720px,#2f86f5 1020px,#7cc6fb 1240px);min-height:1780px;margin-top:0}
 .closing .intro{padding-top:120px}.closing h2{font-size:clamp(54px,7.300vw,106px);line-height:.92}
 .perks{display:flex;gap:100px;margin-top:68px;font-weight:500}.perks li{display:flex;flex-direction:column;align-items:center;gap:14px}
 .closing .scene{height:880px;--fade:11%}
@@ -124,7 +130,7 @@ dialog{width:min(420px,calc(100vw - 32px));margin:auto;padding:0;border:0;border
 dialog::backdrop{background:rgba(3,16,50,.75)}dialog img,dialog video{width:100%;max-height:70vh;object-fit:cover}dialog p{padding:20px}
 .close{position:absolute;z-index:1;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:26px;line-height:1}
 
-@media (hover:hover){.cta:hover i,.svc:hover .book i{transform:translateX(3px)}.links a:hover{border-color:#fff}.play:hover span{transform:scale(1.08)}.top nav a:hover{color:var(--butter)}}
+@media (hover:hover){.ask button:hover{background:#ff6d36}.cta:hover i,.svc:hover .book i{transform:translateX(3px)}.links a:hover{border-color:#fff}.play:hover span{transform:scale(1.08)}.top nav a:hover{color:var(--butter)}}
 @media (max-width:1180px){
   .nav{padding:16px 24px;gap:16px}
   .burger{display:grid;place-content:center;gap:7px;order:3;width:48px;height:48px}.burger span{width:24px;height:2px;background:#fff;transition:transform .2s}
@@ -142,7 +148,7 @@ dialog::backdrop{background:rgba(3,16,50,.75)}dialog img,dialog video{width:100%
   .row,.steps,.faqs{grid-template-columns:1fr}.row+.row{margin-top:24px}.pic img,.big .pic img{height:300px}
   .split{flex-direction:column;align-items:flex-start}.rating.dark{margin-top:0}
   .left .faqs .head{margin-bottom:32px}.faqs img{height:260px}
-  .closing{min-height:1080px}.closing .intro{padding-top:84px}.closing .scene{height:480px}.perks{gap:20px;font-size:14px;margin-top:44px}.perks li{flex:1;max-width:110px;line-height:1.3}
+  .closing{min-height:1480px}.closing .intro{padding-top:84px}.ask{grid-template-columns:1fr}.closing .scene{height:480px}.perks{gap:20px;font-size:14px;margin-top:44px}.perks li{flex:1;max-width:110px;line-height:1.3}
   footer{padding:44px 24px 24px}.top{flex-direction:column}.top nav{gap:12px 28px}
 }
 @media (max-width:560px){

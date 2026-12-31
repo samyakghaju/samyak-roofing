@@ -28,7 +28,7 @@ def av(id): return ph(id, 48, 48, '').replace('fit=crop', 'fit=facearea&facepad=
 PHONE = '(800) 555-0148'
 cta = f'<a class="cta" href="#contact"><span>Get free inspection</span><i>{ic("arrow")}</i></a>'
 tel = f'<a class="tel" href="tel:+18005550148">{ic("phone")}{PHONE}</a>'
-def rating(cls=''): return f'<div class="rating {cls}"><div class="pill">{av(MAN)}{av(WOMAN)}{av(M2)}<span class="g">{ic("home")}</span><b>{STAR}5.0</b></div><p>Sample customer reviews<br><a href="#reviews">See all reviews</a></p></div>'
+def rating(cls=''): return f'<div class="rating {cls}"><div class="pill">{av(MAN)}{av(WOMAN)}{av(M2)}<span class="g">{ic("home")}</span><b>{STAR}4.9</b></div><p>Sample rating<br><a href="#reviews">See all reviews</a></p></div>'
 def head(eye, h, p, tag='h2'): return f'<header class="head"><p class="eye">{eye}</p><{tag}>{h}</{tag}><p>{p}</p></header>'
 
 features = ''.join(f'<article class="feat">{tile(i,c)}<h3>{t}</h3><p>{d}</p>{ph(im,592,892,alt)}</article>' for i,c,t,d,im,alt in [
@@ -56,12 +56,16 @@ steps = ''.join(f'<li class="step {c}"><div class="card"><span class="num" aria-
 
 def who(id,n,s,r): return f'<div class="who">{av(id)}<p><b>{n}</b><span>{s}</span></p><em>{STAR}{r}</em></div>'
 def quote(q,*w): return f'<figure class="quote"><svg class="qm" viewBox="0 0 60 40" aria-hidden="true"><circle cx="13" cy="27" r="13"/><path d="M0 27C0 12 9 2 24 0v6C16 8 12 13 12 20z"/><circle cx="47" cy="27" r="13"/><path d="M34 27C34 12 43 2 58 0v6C50 8 46 13 46 20z"/></svg><blockquote>“{q}”</blockquote>{who(*w)}</figure>'
-# Put a video address in data-video="" to make a card play a real clip.
-def clip(id,alt,*w): return f'<figure class="clip"><button type="button" class="play" data-video="" aria-label="Play {w[1]} review">{ph(id,592,940,alt).replace('fit=crop','fit=crop&crop=faces')}<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button>{who(*w)}</figure>'
-reviews = (quote('The crew was professional, fast, and the roof looks incredible. Highly recommend!',M3,'Jordan M.','Plano, Texas','4.9')
- + clip(MAN,'Smiling man with curly hair and glasses',MAN,'Andrew C.','Buyer · Chelsea','4.8')
- + quote('They handled our storm damage quickly and worked directly with our insurance company.',M2,'Daniel R.','Frisco, Texas','4.9')
- + clip(WOMAN,'Smiling woman with long curly hair',WOMAN,'Andrea C.','Buyer · Chelsea','4.8'))
+# Pass video='clip.mp4' to give a card a play button. Without one it is just a photo.
+def clip(id,alt,*w,video=''):
+    pic = ph(id,592,940,alt).replace('fit=crop','fit=crop&crop=faces')
+    if video: pic += '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>'
+    box = f'<button type="button" class="play" data-video="{video}" aria-label="Play {w[1]} review">{pic}</button>' if video else f'<div class="play">{pic}</div>'
+    return f'<figure class="clip">{box}{who(*w)}</figure>'
+reviews = (quote('Your first customer review goes here. Pick one about the crew or the finished roof.',M3,'Customer name','Plano, Texas','5.0')
+ + clip(MAN,'Smiling man with curly hair and glasses',MAN,'Customer video','Dallas, Texas','4.9')
+ + quote('Your second review goes here. One about storm damage or insurance works well.',M2,'Customer name','Frisco, Texas','4.8')
+ + clip(WOMAN,'Smiling woman with long curly hair',WOMAN,'Customer video','McKinney, Texas','4.9'))
 
 faq = ''.join(f'<details name="faq"{" open" if n==0 else ""}><summary>{q}<i aria-hidden="true"></i></summary><p>{a}</p></details>' for n,(q,a) in enumerate([
  ('How much does roof replacement cost?','Roof replacement cost depends on your roof size, material selection, pitch, and any underlying repairs. During your free roof inspection, our licensed roofing contractors provide a detailed, transparent estimate with no surprise fees.'),
@@ -92,7 +96,7 @@ html = f'''<!DOCTYPE html>
     <div class="acts">{tel}{cta}</div>
   </nav>
   <div class="intro">
-    <h1>America's Trusted<br>Roofing Experts.</h1>
+    <h1>North Texas<br>Roofing Experts.</h1>
     <p>Protect your home with professional roof repair &amp; replacement services. Durable craftsmanship, premium materials, and honest pricing, every time.</p>
     <div class="acts">{cta}{tel}</div>
     {rating()}
@@ -104,7 +108,7 @@ html = f'''<!DOCTYPE html>
   <section class="panel" id="about">{head('The Samyak difference','Roofing Expertise,<br>Without The Runaround.','We bring a straightforward, deeply considered approach to every roof we touch.')}<div class="feats">{features}</div><div class="mid">{cta}</div></section>
   <section class="panel lime" id="services">{head('What we do','Every Property<br>Deserves A Solid Roof.','Complete roofing solutions for the home, the business, and every day in between.')}{services}</section>
   <section class="panel" id="process">{head('A simpler process','Getting A New Roof Has<br>Never Been Easier.','No pressure. No confusing jargon. Just a clear path to a protected home.')}<ol class="steps">{steps}</ol></section>
-  <section class="panel lime left" id="reviews"><div class="split">{head('From our neighbors','Trust Is Earned One<br>Roof At A Time.','Real words from homeowners who chose a better experience.')}{rating('dark')}</div><div class="revs">{reviews}</div></section>
+  <section class="panel lime left" id="reviews"><div class="split">{head('From our neighbors','Trust Is Earned One<br>Roof At A Time.','Your real customer reviews go here.')}{rating('dark')}</div><div class="revs">{reviews}</div></section>
   <section class="panel left last" id="faq"><div class="faqs"><div>{head('Quick help','Questions, Answered.','Planning a roofing project can feel overwhelming. Here are a few of the things homeowners ask us most.')}{ph('1635424709961-f3a150459ad4',1240,710,'Roofer fixing shingles in place')}</div><div class="acc">{faq}</div></div></section>
 </main>
 <section class="closing" id="contact">
@@ -112,7 +116,14 @@ html = f'''<!DOCTYPE html>
     <p class="eye">Your roof. Our responsibility.</p>
     <h2>Ready To Protect<br>Your Home?</h2>
     <p>Schedule your free roof inspection today and receive a detailed estimate from experienced roofing professionals you can trust.</p>
-    <div class="acts">{cta.replace('#contact','mailto:hello@example.com?subject=Free%20roof%20inspection')}{tel}</div>
+    <form class="ask" id="ask">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{{5}}" title="5-digit ZIP code" required></label>
+      <button type="submit">Get free inspection</button>
+      <p role="status">Sample form: nothing you type is sent.</p>
+    </form>
+    {tel}
     <ul class="perks"><li>{tile('badge','green')}Licensed &amp; Insured</li><li>{tile('shield','violet')}Free, no-pressure estimate</li><li>{tile('drop','sky')}Fast response times</li></ul>
   </div>
   <div class="scene">{ph('1684962654190-b1f1cc7095c9',1440,960,'Brick chimney on a tiled roof')}</div>
@@ -120,11 +131,11 @@ html = f'''<!DOCTYPE html>
 <footer>
   <div class="top"><div><a class="logo" href="#home">Sam<i>y</i>a<i>k</i></a><p>Local roofing experts protecting homes and businesses across North Texas.</p></div>
   <nav aria-label="Footer"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav></div>
-  <div class="base"><span>© 2026 Samyak Roofing. Sample website: reviews, figures and contact details are examples.</span><span>Mon–Sat, 7am–7pm · {PHONE} · hello@example.com</span></div>
+  <div class="base"><span>© 2026 Samyak Roofing. Sample website by <a href="https://samyakghaju.com.np">Samyak Ghaju</a>: reviews, figures and contact details are examples.</span><span>Mon–Sat, 7am–7pm · {PHONE} · hello@example.com</span></div>
 </footer>
 <dialog id="clip" aria-label="Customer review"><button type="button" class="close" aria-label="Close">×</button><div></div></dialog>
 <script src="script.js"></script>
 </body>
 </html>'''
 import pathlib
-pathlib.Path(__file__).with_name('index.html').write_text(html, encoding='utf-8')
+pathlib.Path(__file__).with_name('index.html').write_text(html, encoding='utf-8', newline='\r\n')
